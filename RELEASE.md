@@ -3,8 +3,8 @@
 For maintainers. Users never need this file. Run every block from the repository root on
 a clean checkout of `main`. Nothing here runs until the site's /experiments page is live.
 
-Maintainer tools: `git`, `gh` (signed in as crimson-knight), `zip`/`unzip`, and
-`shasum` or `sha256sum` (each block picks whichever exists).
+Maintainer tools: `git`, `gh` (signed in as crimson-knight), `ruby` 2.6 or later,
+`zip`/`unzip`, and `shasum` or `sha256sum` (each block picks whichever exists).
 
 Release identity: GitHub repository `crimson-knight/per-kit`, tag `v<version>`, archive
 `per-kit-v<version>.zip`. The version is typed once, in the `VERSION` file.
@@ -49,7 +49,7 @@ set -eu
 if command -v shasum >/dev/null 2>&1; then SHA="shasum -a 256"; else SHA=sha256sum; fi
 VERSION=v$(cat VERSION)
 ./verify.sh
-grep -q "^## $VERSION" CHANGELOG.md
+grep -q "^## $VERSION (2" CHANGELOG.md                 # dated, or stop
 git tag -a "$VERSION" -m "PER kit $VERSION"
 COMMIT=$(git rev-parse "$VERSION^{commit}")
 git archive --format=zip --prefix=per-kit/ -o "per-kit-$VERSION.zip" "$VERSION"
