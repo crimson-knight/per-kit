@@ -23,6 +23,7 @@ scan: [README.md, NEXT-STEPS.md, CLAUDE.md, AGENTS.md, install.sh, verify.sh, .c
 # Files that hold no dotted number; the release steps read VERSION instead.
 version_free: [RELEASE.md]
 
-# Sentences whose numbers stay as written: here, a dated measurement.
+# Sentences whose numbers stay as written: a dated measurement, a tool's version.
 allowed_text:
   - {path: README.md, text: "One measured first run of the invoice task, from the v0.1.0 release"}
+  - {path: RELEASE.md, text: "`ruby` 2.6 or later"}
