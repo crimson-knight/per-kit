@@ -28,6 +28,11 @@ jobs:
           done > "$RUNNER_TEMP/SHA256SUMS.expected"
           diff -u "$RUNNER_TEMP/SHA256SUMS.expected" SHA256SUMS
 
+      - name: Every version reference agrees with the VERSION file
+        run: |
+          ruby scripts/version_references.rb check
+          ruby scripts/version_references_test.rb
+
       - name: Shell scripts parse
         run: sh -n verify.sh && sh -n install.sh
 
