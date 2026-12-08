@@ -15,8 +15,10 @@ add up, and on the three offline tasks it cost 2.5 times the direct prompt.
   one milestone runs in one pass with one check script and one report, instead of a
   plan, execute, reflect cycle per milestone.
 - `CLAUDE.md` and `AGENTS.md` rules 3 and 4 name both changes.
+- **One version source.** The new `VERSION` file holds the version, and
+  `scripts/version_references.rb`, run in CI, keeps the README install block equal to it.
 
-## v0.1.1 (unreleased)
+## v0.1.1 (2026-11-01)
 
 From timing the README's first run as a newcomer, once with Claude Code and once with Codex.
 

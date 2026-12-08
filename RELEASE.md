@@ -6,8 +6,16 @@ a clean checkout of `main`. Nothing here runs until the site's /experiments page
 Maintainer tools: `git`, `gh` (signed in as crimson-knight), `zip`/`unzip`, and
 `shasum` or `sha256sum` (each block picks whichever exists).
 
-Release identity: GitHub repository `crimson-knight/per-kit`, tag `v0.1.2`, archive
-`per-kit-v0.1.2.zip`.
+Release identity: GitHub repository `crimson-knight/per-kit`, tag `v<version>`, archive
+`per-kit-v<version>.zip`. The version is typed once, in the `VERSION` file.
+
+## 0. Set the version
+
+1. Put the new version in `VERSION`.
+2. In CHANGELOG.md, change its heading from `(unreleased)` to the release date.
+3. Run `ruby scripts/version_references.rb write`. It updates the README install block and
+   ends with the check that CI runs.
+4. Commit.
 
 ## 1. Regenerate and check SHA256SUMS
 
@@ -32,16 +40,14 @@ git diff --cached --quiet || git commit -m "Regenerate SHA256SUMS"
 ## 2. Tag and build the archive
 
 The README links the latest release page
-(`https://github.com/crimson-knight/per-kit/releases/latest`), so it needs no edit per
-version. The SHA256SUMS hash is published on that page and in the release notes, never
-inside a tracked file, because SHA256SUMS covers every tracked file. For a later version,
-update the version in CHANGELOG.md, its example in the README install block, and the blocks
-below, then rerun step 1.
+(`https://github.com/crimson-knight/per-kit/releases/latest`), so that link needs no
+edit per version. The SHA256SUMS hash is published on that page and in the release notes, never
+inside a tracked file, because SHA256SUMS covers every tracked file.
 
 ```sh
 set -eu
 if command -v shasum >/dev/null 2>&1; then SHA="shasum -a 256"; else SHA=sha256sum; fi
-VERSION=v0.1.2
+VERSION=v$(cat VERSION)
 ./verify.sh
 grep -q "^## $VERSION" CHANGELOG.md
 git tag -a "$VERSION" -m "PER kit $VERSION"
@@ -57,7 +63,7 @@ echo "commit $COMMIT"; echo "zip $ZIP_SHA"; echo "sums $SUMS_SHA"
 ```sh
 set -eu
 if command -v shasum >/dev/null 2>&1; then SHA="shasum -a 256"; else SHA=sha256sum; fi
-VERSION=v0.1.2
+VERSION=v$(cat VERSION)
 T=$(mktemp -d)
 unzip -q "per-kit-$VERSION.zip" -d "$T"
 (cd "$T/per-kit" && ./verify.sh --strict)              # must end RESULT: PASS
@@ -69,7 +75,7 @@ rm -rf "$T"
 ```sh
 set -eu
 if command -v shasum >/dev/null 2>&1; then SHA="shasum -a 256"; else SHA=sha256sum; fi
-VERSION=v0.1.2
+VERSION=v$(cat VERSION)
 COMMIT=$(git rev-parse "$VERSION^{commit}")
 ZIP_SHA=$($SHA "per-kit-$VERSION.zip" | cut -d' ' -f1)
 SUMS_SHA=$($SHA SHA256SUMS | cut -d' ' -f1)

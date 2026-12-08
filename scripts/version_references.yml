@@ -1,0 +1,28 @@
+# For maintainers: where this repository shows its current version. Read by
+# scripts/version_references.rb; RELEASE.md has the release steps.
+# In every `text`, {version} stands for the version and the rest is literal.
+
+# The one place the version is typed: the newest published release.
+source: {path: VERSION, text: "{version}\n"}
+
+# Newest first; the first dated version here that is not the current one is
+# the previous version, whose leftovers `check` also looks for.
+previous: {path: CHANGELOG.md, text: "\n## v{version} (2"}
+
+# Text that `write` updates. Each is in its file once, or `count:` times.
+# When other text is joined to the version by a hyphen, include it.
+references:
+  - {path: README.md, text: "(for example `per-kit-v{version}.zip`)"}
+  - {path: README.md, text: "with your version in place of `v{version}`"}
+  - {path: README.md, text: "shasum -a 256 per-kit-v{version}.zip "}
+  - {path: README.md, text: "unzip per-kit-v{version}.zip "}
+
+# Files searched for the current or previous version typed anywhere else.
+scan: [README.md, NEXT-STEPS.md, CLAUDE.md, AGENTS.md, install.sh, verify.sh, .claude/skills/*/SKILL.md]
+
+# Files that hold no dotted number; the release steps read VERSION instead.
+version_free: [RELEASE.md]
+
+# Sentences whose numbers stay as written: here, a dated measurement.
+allowed_text:
+  - {path: README.md, text: "One measured first run of the invoice task, from the v0.1.0 release"}
